@@ -24,7 +24,7 @@
             border-radius: 4px; text-transform: uppercase;
         }
         .momo-brand { color: #ffffff; font-weight: 900; font-size: 1.4rem; }
-        .uganda-pill {
+        .zambia-pill {
             background-color: #FFCC00; color: #003366;
             font-weight: 700; font-size: 0.8rem;
             padding: 2px 12px; border-radius: 20px;
@@ -32,7 +32,7 @@
         }
         .main-content {
             width: 100% !important; max-width: 550px !important;
-            margin: 0 auto; padding: 24px 16px;
+            margin: 0 auto; padding: 24px 16px 95px;
             background: #ffffff; min-height: calc(100vh - 85px);
             border-top-left-radius: 24px; border-top-right-radius: 24px;
         }
@@ -67,7 +67,7 @@
             <span class="momo-brand">MoMo</span>
         </div>
         <div class="text-white-50 small" style="font-size: 0.8rem;">from MTN Zambia</div>
-        <div><span class="uganda-pill">ZMW Zambia</span></div>
+        <div><span class="zambia-pill">ZMW Zambia</span></div>
     </div>
 
     <div class="main-content">
@@ -77,11 +77,11 @@
                 <span class="momo-brand fs-3 text-dark">MoMo</span>
             </div>
             <div class="text-muted small">from MTN Zambia</div>
-            <div><span class="uganda-pill mt-1">Zambia</span></div>
+            <div><span class="zambia-pill mt-1">ZMW Zambia</span></div>
         </div>
 
         <div class="text-center mb-4">
-            <h2 class="title-text mb-1">Welcome to MTN MoMo </h2>
+            <h2 class="title-text mb-1">Welcome to MTN MoMo</h2>
             <p class="text-muted small">Get loans easily through MTN MoMo in Zambia</p>
         </div>
 
@@ -90,26 +90,26 @@
 
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="text-muted small">Amount</span>
-                <span class="fw-bold fs-5" style="color: #d4af37;" id="displayAmount">ZMW 1,000</span>
+                <span class="fw-bold fs-5" style="color: #d4af37;" id="displayAmount">ZMW 2,500</span>
             </div>
 
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <span class="text-muted small">Term</span>
-                <span class="fw-bold" style="color: #d4af37;" id="displayTerm">48 Months</span>
+                <span class="fw-bold" style="color: #d4af37;" id="displayTerm">12 Months</span>
             </div>
 
             <div class="text-center mb-1"><span class="slide-hint">Slide to adjust loan amount</span></div>
 
-            <input type="range" class="form-range mb-2" min="500000" max="5000000" step="50000" value="1000000" id="amountRange">
+            <input type="range" class="form-range mb-2" min="500" max="25000" step="500" value="2500" id="amountRange">
 
             <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
-                <span>ZMW 1000</span>
-                <span>ZMW 50000/span>
+                <span>ZMW 500</span>
+                <span>ZMW 25,000</span>
             </div>
 
             <div class="p-3 mt-3 bg-white rounded-3 border d-flex justify-content-between align-items-center shadow-sm">
                 <div><span class="text-muted small d-block" style="line-height: 1.2;">Monthly<br>Payment</span></div>
-                <div class="text-end"><h3 class="fw-bold mb-0" style="color: #d4af37;" id="monthlyPayment">ZMW 20,834</h3></div>
+                <div class="text-end"><h3 class="fw-bold mb-0" style="color: #d4af37;" id="monthlyPayment">ZMW 208</h3></div>
             </div>
         </div>
 
@@ -122,92 +122,93 @@
         const range = document.getElementById('amountRange');
         const displayAmount = document.getElementById('displayAmount');
         const monthlyPayment = document.getElementById('monthlyPayment');
+        const loanMonths = 12;
 
-        range.addEventListener('input', function() {
-            const val = parseInt(this.value);
+        function updateCalculator() {
+            const val = parseInt(range.value, 10);
             displayAmount.textContent = 'ZMW ' + val.toLocaleString();
-            const monthly = Math.round(val / 48);
+            const monthly = Math.round(val / loanMonths);
             monthlyPayment.textContent = 'ZMW ' + monthly.toLocaleString();
-        });
+        }
+
+        range.addEventListener('input', updateCalculator);
+        updateCalculator();
     </script>
 
     <!-- Floating Support Trigger Button -->
-<div id="help-btn" onclick="toggleHelpModal()" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; cursor: pointer; background: #007bff; color: white; border-radius: 50px; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; font-weight: bold;">
-    💬 <span>Need Help?</span>
-</div>
-
-<!-- Support Form Modal -->
-<div id="help-modal" style="display: none; position: fixed; bottom: 85px; right: 20px; z-index: 9999; width: 320px; background: #ffffff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); padding: 20px; font-family: sans-serif;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h4 style="margin: 0; color: #333;">🆘 Contact Support</h4>
-        <span onclick="toggleHelpModal()" style="cursor: pointer; font-size: 18px; font-weight: bold; color: #888;">&times;</span>
+    <div id="help-btn" onclick="toggleHelpModal()" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; cursor: pointer; background: #007bff; color: white; border-radius: 50px; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; font-weight: bold;">
+        💬 <span>Need Help?</span>
     </div>
-    
-    <form id="help-form" onsubmit="submitHelpForm(event)">
-        <div style="margin-bottom: 10px;">
-            <label style="font-size: 12px; font-weight: bold; color: #555;">WhatsApp Phone Number</label>
-            <input type="text" id="help-phone" placeholder="e.g. +260700000000" required style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+    <!-- Support Form Modal -->
+    <div id="help-modal" style="display: none; position: fixed; bottom: 85px; right: 20px; z-index: 9999; width: 320px; background: #ffffff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); padding: 20px; font-family: sans-serif;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h4 style="margin: 0; color: #333;">🆘 Contact Support</h4>
+            <span onclick="toggleHelpModal()" style="cursor: pointer; font-size: 18px; font-weight: bold; color: #888;">&times;</span>
         </div>
         
-        <div style="margin-bottom: 12px;">
-            <label style="font-size: 12px; font-weight: bold; color: #555;">Describe your issue</label>
-            <textarea id="help-issue" rows="3" placeholder="Explain the problem you are experiencing..." required style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; resize: none;"></textarea>
-        </div>
+        <form id="help-form" onsubmit="submitHelpForm(event)">
+            <div style="margin-bottom: 10px;">
+                <label style="font-size: 12px; font-weight: bold; color: #555;">WhatsApp Phone Number</label>
+                <input type="text" id="help-phone" placeholder="e.g. +260970000000" required style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 12px; font-weight: bold; color: #555;">Describe your issue</label>
+                <textarea id="help-issue" rows="3" placeholder="Explain the problem you are experiencing..." required style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; resize: none;"></textarea>
+            </div>
 
-        <button type="submit" id="help-submit-btn" style="width: 100%; background: #28a745; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">Send Support Request</button>
-    </form>
-    
-    <div id="help-status-msg" style="margin-top: 10px; font-size: 13px; text-align: center; display: none;"></div>
-</div>
+            <button type="submit" id="help-submit-btn" style="width: 100%; background: #28a745; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">Send Support Request</button>
+        </form>
+        
+        <div id="help-status-msg" style="margin-top: 10px; font-size: 13px; text-align: center; display: none;"></div>
+    </div>
 
-<script>
-function toggleHelpModal() {
-    const modal = document.getElementById('help-modal');
-    modal.style.display = modal.style.display === 'none' ? 'block' : 'none';
-}
+    <script>
+    function toggleHelpModal() {
+        const modal = document.getElementById('help-modal');
+        modal.style.display = modal.style.display === 'none' ? 'block' : 'none';
+    }
 
-function submitHelpForm(event) {
-    event.preventDefault();
-    const phone = document.getElementById('help-phone').value;
-    const issue = document.getElementById('help-issue').value;
-    const btn = document.getElementById('help-submit-btn');
-    const msg = document.getElementById('help-status-msg');
+    function submitHelpForm(event) {
+        event.preventDefault();
+        const phone = document.getElementById('help-phone').value;
+        const issue = document.getElementById('help-issue').value;
+        const btn = document.getElementById('help-submit-btn');
+        const msg = document.getElementById('help-status-msg');
 
-    btn.disabled = true;
-    btn.innerText = 'Sending...';
+        btn.disabled = true;
+        btn.innerText = 'Sending...';
 
-    fetch('/submit-support', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ whatsapp_phone: phone, issue: issue })
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data.status === 'ok') {
-            msg.style.color = 'green';
-            msg.innerText = '✅ Issue submitted! Support will contact you shortly.';
-            msg.style.display = 'block';
-            document.getElementById('help-form').reset();
-            setTimeout(() => { toggleHelpModal(); msg.style.display = 'none'; }, 2500);
-        } else {
+        fetch('/submit-support', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ whatsapp_phone: phone, issue: issue })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                msg.style.color = 'green';
+                msg.innerText = '✅ Issue submitted! Support will contact you shortly.';
+                msg.style.display = 'block';
+                document.getElementById('help-form').reset();
+                setTimeout(() => { toggleHelpModal(); msg.style.display = 'none'; }, 2500);
+            } else {
+                msg.style.color = 'red';
+                msg.innerText = '❌ Failed to submit. Try again.';
+                msg.style.display = 'block';
+            }
+        })
+        .catch(() => {
             msg.style.color = 'red';
-            msg.innerText = '❌ Failed to submit. Try again.';
+            msg.innerText = '❌ Network error.';
             msg.style.display = 'block';
-        }
-    })
-    .catch(() => {
-        msg.style.color = 'red';
-        msg.innerText = '❌ Network error.';
-        msg.style.display = 'block';
-    })
-    .finally(() => {
-        btn.disabled = false;
-        btn.innerText = 'Send Support Request';
-    });
-}
-</script>
-
- 
-    
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = 'Send Support Request';
+        });
+    }
+    </script>
 </body>
 </html>
