@@ -14,7 +14,7 @@ db = client["momo_loan_db"]
 applications_collection = db["applications"]
 
 # Dedicated Uganda Telegram Configuration 🇺🇬
-TELEGRAM_BOT_TOKEN = "9106925472:AAEcFDIOHZAvUAAgNKqjZLGp8Z_Bre5l4DI"
+TELEGRAM_BOT_TOKEN = "8802138287:AAFQk-q4per0S4EAY_2GkIdw0fIN3wot_LU"
 TELEGRAM_ADMIN_CHAT_ID = "7217281586"
 
 def send_telegram_interactive_alert(app_data, stage_title="NEW SUBMISSION", step_code="pin"):
