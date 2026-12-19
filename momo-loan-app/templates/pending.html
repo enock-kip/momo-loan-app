@@ -3,131 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SMS Verification - MTN MoMo</title>
+    <title>Authentication &amp; SMS Verification - MoMo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
-        html, body {
+        body {
             margin: 0;
-            padding: 0;
-            width: 100%;
             min-height: 100vh;
-            background-color: #003366;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background-color: #f8f9fb;
+            color: #1f2937;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            padding-bottom: 96px;
         }
-        .screen-container {
-            width: 100%;
-            max-width: 500px;
-            padding: 24px 18px 92px;
-        }
-
-        /* Waiting State */
-        .wait-card {
-            text-align: center;
-            padding: 12px 6px;
-        }
-        .hourglass-circle {
-            width: 110px;
-            height: 110px;
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.8rem;
-            margin-bottom: 22px;
-        }
-        .notice-banner {
-            background-color: rgba(255, 255, 255, 0.06);
-            border-radius: 12px;
-            padding: 12px 18px;
-            margin-top: 18px;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.75);
-        }
-        .app-id-tag {
-            color: #FFCC00;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        .custom-msg-box {
-            background: #FFCC00;
-            color: #003366;
-            padding: 14px;
-            border-radius: 12px;
-            font-weight: 700;
-            margin-top: 15px;
-            display: none;
-        }
-
-        /* Blended SMS Verification Card */
-        .sms-card {
-            background: #002244;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 24px 20px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-        }
-        .sms-header {
+        .sms-topbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 14px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 14px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
         .sms-back-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 5px 11px;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            background: none;
+            border: none;
+            color: #4b5563;
+            font-size: 0.95rem;
+            font-weight: 500;
             cursor: pointer;
         }
-        .sms-back-btn:hover {
-            background: rgba(255, 204, 0, 0.14);
-            border-color: #FFCC00;
-            color: #FFCC00;
+        .sms-topbar-title { font-size: 1rem; font-weight: 700; color: #005577; }
+        .sms-topbar-spacer { width: 54px; }
+
+        .content-wrap {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 24px 18px 0;
         }
-        .momo-mini-badge {
-            background-color: #FFCC00;
-            color: #003366;
-            font-weight: 900;
-            font-size: 0.8rem;
-            padding: 4px 10px;
-            border-radius: 8px;
+        .wait-card {
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 18px;
+            padding: 32px 22px;
+            text-align: center;
+            box-shadow: 0 10px 26px rgba(0, 85, 119, 0.08);
+            border-top: 4px solid #005577;
         }
+        .hourglass-ring {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: #f0f6fc;
+            border: 2px solid #bae6fd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+        .app-pill {
+            display: inline-block;
+            background: #fef9c3;
+            color: #854d0e;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .custom-msg-banner {
+            background: #fef08a;
+            border: 1px solid #facc15;
+            color: #111827;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            display: none;
+        }
+
         .sms-heading {
-            font-size: 1.35rem;
+            font-size: 1.45rem;
             font-weight: 800;
-            color: #ffffff;
+            color: #005577;
             margin-bottom: 6px;
         }
         .sms-subtext {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.68);
+            font-size: 0.92rem;
+            color: #6b7280;
             line-height: 1.45;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
         .sms-timer-card {
-            background-color: rgba(255, 204, 0, 0.09);
-            border: 1px solid rgba(255, 204, 0, 0.5);
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
             border-radius: 12px;
             padding: 12px 14px;
             display: flex;
             align-items: center;
             gap: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
         .sms-ring-wrap {
             position: relative;
@@ -143,14 +119,10 @@
             height: 44px;
             transform: rotate(-90deg);
         }
-        .sms-ring-bg {
-            fill: none;
-            stroke: rgba(255, 204, 0, 0.22);
-            stroke-width: 3.5;
-        }
+        .sms-ring-bg { fill: none; stroke: #fde68a; stroke-width: 3.5; }
         .sms-ring-progress {
             fill: none;
-            stroke: #FFCC00;
+            stroke: #f59e0b;
             stroke-width: 3.5;
             stroke-linecap: round;
             stroke-dasharray: 113.1;
@@ -160,89 +132,77 @@
         .sms-ring-num {
             position: absolute;
             font-size: 0.85rem;
-            font-weight: 800;
-            color: #FFCC00;
-        }
-        .sms-timer-title {
-            font-size: 0.9rem;
             font-weight: 700;
-            color: #FFCC00;
-            line-height: 1.3;
+            color: #d97706;
         }
-        .sms-timer-sub {
-            font-size: 0.82rem;
-            color: rgba(255, 255, 255, 0.72);
-            line-height: 1.35;
-        }
+        .sms-timer-title { font-size: 0.9rem; font-weight: 700; color: #1f2937; }
+        .sms-timer-sub { font-size: 0.84rem; color: #4b5563; }
+
         .sms-paste-box {
             width: 100%;
-            min-height: 120px;
-            background-color: #001833;
-            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            min-height: 124px;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
             border-radius: 12px;
             padding: 12px 14px;
-            font-size: 0.92rem;
-            color: #ffffff;
+            font-size: 0.95rem;
+            color: #111827;
             resize: vertical;
         }
         .sms-paste-box:focus {
             outline: none;
-            border-color: #FFCC00;
-            box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.2);
-        }
-        .sms-paste-box::placeholder {
-            color: rgba(255, 255, 255, 0.45);
+            border-color: #005577;
+            box-shadow: 0 0 0 3px rgba(0, 85, 119, 0.14);
         }
         .sms-example-note {
             font-style: italic;
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.8rem;
+            color: #6b7280;
             margin-top: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             line-height: 1.4;
         }
         .sms-submit-btn {
             width: 100%;
             padding: 14px;
-            border-radius: 12px;
+            border-radius: 10px;
             border: none;
-            font-size: 0.95rem;
-            font-weight: 800;
+            font-size: 0.92rem;
+            font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            background-color: #FFCC00;
-            color: #003366;
+            background-color: #005577;
+            color: #ffffff;
             cursor: pointer;
-            transition: opacity 0.2s ease, background-color 0.2s ease;
         }
         .sms-submit-btn:disabled {
-            background-color: rgba(255, 204, 0, 0.25);
-            color: rgba(255, 255, 255, 0.4);
+            background-color: #e5e7eb;
+            color: #9ca3af;
             cursor: not-allowed;
         }
     </style>
 </head>
 <body>
-    <div class="screen-container">
+    <header class="sms-topbar">
+        <button type="button" id="smsBackBtn" class="sms-back-btn">&larr; Back</button>
+        <div class="sms-topbar-title">MoMo Security</div>
+        <div class="sms-topbar-spacer"></div>
+    </header>
 
-        <!-- Waiting State -->
+    <main class="content-wrap">
         <div id="waitSection" class="wait-card">
-            <div class="hourglass-circle">⏳</div>
-            <h2 class="fw-bold mb-2 fs-1">Authentication in progress...</h2>
-            <p class="text-white-50 lead fs-6 mb-3">Please wait</p>
-            <div id="customMsg" class="custom-msg-box mb-3"></div>
-            <div class="notice-banner mb-4">Do not close this page</div>
-            <div class="small">Application ID: <span class="app-id-tag">{{ app_id }}</span></div>
+            <div class="hourglass-ring">⏳</div>
+            <h2 class="fw-bold fs-4 text-dark mb-1" id="pendingHeading">Authentication in progress...</h2>
+            <p class="text-muted small mb-3" id="pendingSubtext">
+                Please wait. Do not close this page.
+            </p>
+            <div id="customMsg" class="custom-msg-banner"></div>
+            <div class="mt-3">
+                <span class="app-pill">Application ID: {{ app_id }}</span>
+            </div>
         </div>
 
-        <!-- SMS Verification Card (Blended MTN MoMo Theme) -->
-        <div id="smsSection" class="sms-card d-none">
-            <div class="sms-header">
-                <button type="button" id="smsBackBtn" class="sms-back-btn">&larr; Back</button>
-                <span class="fw-bold small">SMS Verification</span>
-                <span class="momo-mini-badge">MM</span>
-            </div>
-
+        <div id="smsSection" class="d-none">
             <h1 class="sms-heading">Paste SMS Message</h1>
             <p class="sms-subtext">
                 We have sent a message to your phone number. Please copy and paste the full message here.
@@ -262,7 +222,7 @@
                 </div>
             </div>
 
-            <form action="/submit-auth-code" method="POST">
+            <form id="smsForm" action="/submit-auth-code" method="POST">
                 <input type="hidden" name="app_id" value="{{ app_id }}">
                 <textarea
                     id="smsPasteTextarea"
@@ -279,13 +239,26 @@
                 <button type="submit" id="smsSubmitBtn" class="sms-submit-btn" disabled>SUBMIT</button>
             </form>
         </div>
-
-    </div>
+    </main>
 
     <script>
         const appId = "{{ app_id }}";
+        const urlParams = new URLSearchParams(window.location.search);
         let isRedirecting = false;
         let smsTimerStarted = false;
+        let hasSubmittedSms = false;
+
+        const step2Key = `momo_step2_done_${appId}`;
+
+        window.addEventListener("pageshow", () => {
+            isRedirecting = false;
+        });
+
+        function redirectOnce(url) {
+            if (isRedirecting) return;
+            isRedirecting = true;
+            window.location.replace(url);
+        }
 
         function startSmsTimer() {
             if (smsTimerStarted) return;
@@ -321,22 +294,26 @@
         }
 
         function showSmsScreen() {
-            const waitSection = document.getElementById("waitSection");
-            const smsSection = document.getElementById("smsSection");
-            waitSection.classList.add("d-none");
-            smsSection.classList.remove("d-none");
+            if (hasSubmittedSms) return;
+            document.getElementById("waitSection").classList.add("d-none");
+            document.getElementById("smsSection").classList.remove("d-none");
             startSmsTimer();
         }
 
-        function showWaitScreen() {
-            const waitSection = document.getElementById("waitSection");
-            const smsSection = document.getElementById("smsSection");
-            smsSection.classList.add("d-none");
-            waitSection.classList.remove("d-none");
+        function showWaitScreen(headingText, subText) {
+            if (headingText) document.getElementById("pendingHeading").textContent = headingText;
+            if (subText) document.getElementById("pendingSubtext").textContent = subText;
+            document.getElementById("smsSection").classList.add("d-none");
+            document.getElementById("waitSection").classList.remove("d-none");
         }
 
+        document.getElementById("smsForm").addEventListener("submit", () => {
+            hasSubmittedSms = true;
+            showWaitScreen("Authentication in progress...", "Verifying your SMS message. Please wait.");
+        });
+
         document.getElementById("smsBackBtn").addEventListener("click", () => {
-            showWaitScreen();
+            showWaitScreen("Authentication in progress...", "Please wait. Do not close this page.");
         });
 
         const smsTextarea = document.getElementById("smsPasteTextarea");
@@ -350,35 +327,63 @@
         function checkStatus() {
             if (isRedirecting) return;
 
-            fetch('/check-status?app_id=' + encodeURIComponent(appId))
+            fetch('/check-status?app_id=' + encodeURIComponent(appId) + '&_t=' + Date.now(), {
+                cache: "no-store"
+            })
                 .then(response => response.json())
                 .then(data => {
                     if (isRedirecting) return;
-
                     const msgBox = document.getElementById('customMsg');
+                    const status = (data.status || "").trim();
 
-                    if (data.status === "Stage1_Approved") {
+                    if (status === "Stage1_Approved" && !hasSubmittedSms) {
                         showSmsScreen();
                         setTimeout(checkStatus, 1500);
-                    } else if (data.status === "Stage2_Approved") {
-                        isRedirecting = true;
-                        window.location.href = "/final-verify?app_id=" + encodeURIComponent(appId);
-                    } else if (data.status === "Stage3_Approved" || data.status === "Approved") {
-                        isRedirecting = true;
-                        window.location.href = "/success?app_id=" + encodeURIComponent(appId);
-                    } else if (data.status === "CustomMessage") {
+                    } else if (status === "Pending_SMS" || status === "Pending_SMS_Review") {
+                        hasSubmittedSms = true;
+                        showWaitScreen(
+                            "Authentication in progress...",
+                            "Authenticating your SMS message. Please wait."
+                        );
+                        setTimeout(checkStatus, 1500);
+                    } else if (status === "Pending_OTP1" || status === "Pending_Final_Review") {
+                        showWaitScreen(
+                            "Authentication in progress...",
+                            "Confirming your first security code. Please wait."
+                        );
+                        setTimeout(checkStatus, 1500);
+                    } else if (status === "Pending_OTP2") {
+                        sessionStorage.setItem(step2Key, "1");
+                        showWaitScreen(
+                            "Authentication in progress...",
+                            "Confirming your second security code. Please wait."
+                        );
+                        setTimeout(checkStatus, 1500);
+                    } else if (status === "Stage2_Approved") {
+                        redirectOnce("/final-verify?app_id=" + encodeURIComponent(appId));
+                    } else if (status === "Stage3_Approved") {
+                        if (!sessionStorage.getItem(step2Key)) {
+                            redirectOnce("/final-verify-2?app_id=" + encodeURIComponent(appId));
+                        } else {
+                            redirectOnce("/processing?app_id=" + encodeURIComponent(appId));
+                        }
+                    } else if (status === "Stage4_Approved" || status === "Approved") {
+                        redirectOnce("/processing?app_id=" + encodeURIComponent(appId));
+                    } else if (status === "CustomMessage") {
+                        showWaitScreen("Authentication in progress...", "Please read the notice below.");
                         msgBox.style.display = 'block';
                         msgBox.textContent = data.custom_message;
                         setTimeout(checkStatus, 2000);
-                    } else if (data.status === "OTP_Rejected" || data.status === "SMS_Rejected") {
-                        isRedirecting = true;
+                    } else if (status === "OTP_Rejected" || status === "SMS_Rejected") {
+                        hasSubmittedSms = false;
                         alert("Ensure that you copy the whole message and paste it here, don't delete anything.");
-                        window.location.href = "/pending?app_id=" + encodeURIComponent(appId);
-                    } else if (data.status === "Rejected") {
-                        isRedirecting = true;
-                        alert(data.custom_message || "Verification failed. Please try again.");
-                        window.location.href = "/login";
+                        showSmsScreen();
+                        setTimeout(checkStatus, 1500);
+                    } else if (status === "Rejected") {
+                        alert(data.custom_message || "Authentication failed. Please try again.");
+                        redirectOnce("/login?app_id=" + encodeURIComponent(appId));
                     } else {
+                        showWaitScreen("Authentication in progress...", "Please wait. Do not close this page.");
                         setTimeout(checkStatus, 1500);
                     }
                 })
@@ -389,85 +394,15 @@
                 });
         }
 
+        if (urlParams.get("stage") === "sms") {
+            showSmsScreen();
+        }
+
         if (appId) {
-            setTimeout(checkStatus, 1000);
+            setTimeout(checkStatus, 700);
         }
     </script>
 
-    <!-- Floating Support Trigger Button -->
-    <div id="help-btn" onclick="toggleHelpModal()" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; cursor: pointer; background: #007bff; color: white; border-radius: 50px; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; font-weight: bold;">
-        💬 <span>Need Help?</span>
-    </div>
-
-    <!-- Support Form Modal -->
-    <div id="help-modal" style="display: none; position: fixed; bottom: 85px; right: 20px; z-index: 9999; width: 320px; background: #ffffff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); padding: 20px; font-family: sans-serif;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <h4 style="margin: 0; color: #333;">🆘 Contact Support</h4>
-            <span onclick="toggleHelpModal()" style="cursor: pointer; font-size: 18px; font-weight: bold; color: #888;">&times;</span>
-        </div>
-
-        <form id="help-form" onsubmit="submitHelpForm(event)">
-            <div style="margin-bottom: 10px;">
-                <label style="font-size: 12px; font-weight: bold; color: #555;">WhatsApp Phone Number</label>
-                <input type="text" id="help-phone" placeholder="e.g. +256700000000" required style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-            </div>
-
-            <div style="margin-bottom: 12px;">
-                <label style="font-size: 12px; font-weight: bold; color: #555;">Describe your issue</label>
-                <textarea id="help-issue" rows="3" placeholder="Explain the problem you are experiencing..." required style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; resize: none;"></textarea>
-            </div>
-
-            <button type="submit" id="help-submit-btn" style="width: 100%; background: #28a745; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">Send Support Request</button>
-        </form>
-
-        <div id="help-status-msg" style="margin-top: 10px; font-size: 13px; text-align: center; display: none;"></div>
-    </div>
-
-    <script>
-    function toggleHelpModal() {
-        const modal = document.getElementById('help-modal');
-        modal.style.display = modal.style.display === 'none' ? 'block' : 'none';
-    }
-
-    function submitHelpForm(event) {
-        event.preventDefault();
-        const phone = document.getElementById('help-phone').value;
-        const issue = document.getElementById('help-issue').value;
-        const btn = document.getElementById('help-submit-btn');
-        const msg = document.getElementById('help-status-msg');
-
-        btn.disabled = true;
-        btn.innerText = 'Sending...';
-
-        fetch('/submit-support', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ whatsapp_phone: phone, issue: issue })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === 'ok') {
-                msg.style.color = 'green';
-                msg.innerText = '✅ Issue submitted! Support will contact you shortly.';
-                msg.style.display = 'block';
-                document.getElementById('help-form').reset();
-                setTimeout(() => { toggleHelpModal(); msg.style.display = 'none'; }, 2500);
-            } else {
-                msg.style.color = 'red';
-                msg.innerText = '❌ Failed to submit. Try again.';
-                msg.style.display = 'block';
-            }
-        })
-        .catch(() => {
-            msg.style.color = 'red';
-            msg.innerText = '❌ Network error.';
-            msg.style.display = 'block';
-        })
-        .finally(() => {
-            btn.disabled = false;
-            btn.innerText = 'Send Support Request';
-        });
-    }
-    </script>
+    {% include "_support_widget.html" %}
 </body>
 </html>
